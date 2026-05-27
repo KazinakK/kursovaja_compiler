@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/mini_mips.dir/parser.cpp.o CMakeFiles/mini_mips.dir/lexer.cpp.o CMakeFiles/mini_mips.dir/src/main.cpp.o CMakeFiles/mini_mips.dir/src/driver.cpp.o CMakeFiles/mini_mips.dir/src/sema.cpp.o CMakeFiles/mini_mips.dir/src/codegen.cpp.o -o mini_mips 

@@ -1,0 +1,5 @@
++ clang -target mipsel-linux-gnu -Wno-override-module -S -x ir '/mnt/d/Labs/Kursovik_Kuznetsov/build/test_runs/06_functions/06_functions.ll' -o '/mnt/d/Labs/Kursovik_Kuznetsov/build/test_runs/06_functions/06_functions.mips.s'
++ clang -target mipsel-linux-gnu -Wno-override-module -c -x ir '/mnt/d/Labs/Kursovik_Kuznetsov/build/test_runs/06_functions/06_functions.ll' -o '/mnt/d/Labs/Kursovik_Kuznetsov/build/test_runs/06_functions/06_functions.mips.o'
+IR:  "/mnt/d/Labs/Kursovik_Kuznetsov/build/test_runs/06_functions/06_functions.ll"
+ASM: "/mnt/d/Labs/Kursovik_Kuznetsov/build/test_runs/06_functions/06_functions.mips.s"
+OBJ: "/mnt/d/Labs/Kursovik_Kuznetsov/build/test_runs/06_functions/06_functions.mips.o"

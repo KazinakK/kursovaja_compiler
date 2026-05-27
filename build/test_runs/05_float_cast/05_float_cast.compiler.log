@@ -1,0 +1,5 @@
++ clang -target mipsel-linux-gnu -Wno-override-module -S -x ir '/mnt/d/Labs/Kursovik_Kuznetsov/build/test_runs/05_float_cast/05_float_cast.ll' -o '/mnt/d/Labs/Kursovik_Kuznetsov/build/test_runs/05_float_cast/05_float_cast.mips.s'
++ clang -target mipsel-linux-gnu -Wno-override-module -c -x ir '/mnt/d/Labs/Kursovik_Kuznetsov/build/test_runs/05_float_cast/05_float_cast.ll' -o '/mnt/d/Labs/Kursovik_Kuznetsov/build/test_runs/05_float_cast/05_float_cast.mips.o'
+IR:  "/mnt/d/Labs/Kursovik_Kuznetsov/build/test_runs/05_float_cast/05_float_cast.ll"
+ASM: "/mnt/d/Labs/Kursovik_Kuznetsov/build/test_runs/05_float_cast/05_float_cast.mips.s"
+OBJ: "/mnt/d/Labs/Kursovik_Kuznetsov/build/test_runs/05_float_cast/05_float_cast.mips.o"

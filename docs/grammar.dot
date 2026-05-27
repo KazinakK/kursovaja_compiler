@@ -1,0 +1,39 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad="0.2", nodesep="0.4", ranksep="0.6"];
+  node [shape=box, style="rounded,filled", fillcolor="#eef5ff", color="#4f6f8f", fontname="DejaVu Sans", fontsize=10];
+  edge [color="#4f6f8f", fontname="DejaVu Sans", fontsize=9];
+
+  Program -> FunctionList;
+  FunctionList -> Function;
+  Function -> "fn IDENT(params) -> type Block";
+  Block -> StatementList;
+  StatementList -> Statement;
+  Statement -> Let;
+  Statement -> Return;
+  Statement -> IfElse;
+  Statement -> ForRange;
+  Statement -> ExprStmt;
+  Let -> "let IDENT: type = Expr;";
+  Return -> "return Expr;";
+  IfElse -> "if Expr Block [else Block]";
+  ForRange -> "for IDENT in Expr ..[=] Expr Block";
+  ExprStmt -> "Expr;";
+  Expr -> Assignment;
+  Assignment -> "IDENT = Assignment";
+  Assignment -> Ternary;
+  Ternary -> "LogicOr ? Expr : Ternary";
+  Ternary -> LogicOr;
+  LogicOr -> LogicAnd;
+  LogicAnd -> Equality;
+  Equality -> Relational;
+  Relational -> Additive;
+  Additive -> Multiplicative;
+  Multiplicative -> Unary;
+  Unary -> Cast;
+  Cast -> "Postfix as type";
+  Cast -> Postfix;
+  Postfix -> Call;
+  Postfix -> Primary;
+  Call -> "IDENT(args)";
+  Primary -> "literal | IDENT | (Expr)";
+}

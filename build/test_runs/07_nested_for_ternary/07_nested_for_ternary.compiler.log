@@ -1,0 +1,5 @@
++ clang -target mipsel-linux-gnu -Wno-override-module -S -x ir '/mnt/d/Labs/Kursovik_Kuznetsov/build/test_runs/07_nested_for_ternary/07_nested_for_ternary.ll' -o '/mnt/d/Labs/Kursovik_Kuznetsov/build/test_runs/07_nested_for_ternary/07_nested_for_ternary.mips.s'
++ clang -target mipsel-linux-gnu -Wno-override-module -c -x ir '/mnt/d/Labs/Kursovik_Kuznetsov/build/test_runs/07_nested_for_ternary/07_nested_for_ternary.ll' -o '/mnt/d/Labs/Kursovik_Kuznetsov/build/test_runs/07_nested_for_ternary/07_nested_for_ternary.mips.o'
+IR:  "/mnt/d/Labs/Kursovik_Kuznetsov/build/test_runs/07_nested_for_ternary/07_nested_for_ternary.ll"
+ASM: "/mnt/d/Labs/Kursovik_Kuznetsov/build/test_runs/07_nested_for_ternary/07_nested_for_ternary.mips.s"
+OBJ: "/mnt/d/Labs/Kursovik_Kuznetsov/build/test_runs/07_nested_for_ternary/07_nested_for_ternary.mips.o"

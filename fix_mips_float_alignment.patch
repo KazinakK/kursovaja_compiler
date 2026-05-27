@@ -1,0 +1,90 @@
+--- /mnt/data/orig_proj/mini_compiler_mips_rust_ternary/src/codegen.hpp	2026-05-26 20:28:40.000000000 +0000
++++ /mnt/data/mini_compiler_mips_rust_ternary/src/codegen.hpp	2026-05-26 20:49:29.009821091 +0000
+@@ -64,6 +64,7 @@
+     void emit(const std::string& line);
+     void emit_label(const std::string& label);
+     std::string llvm_type(TypeKind type) const;
++    int llvm_align(TypeKind type) const;
+     std::string zero_value(TypeKind type) const;
+     std::string mangle_local(const std::string& name);
+     std::string format_double(double value) const;
+--- /mnt/data/orig_proj/mini_compiler_mips_rust_ternary/src/codegen.cpp	2026-05-26 20:28:40.000000000 +0000
++++ /mnt/data/mini_compiler_mips_rust_ternary/src/codegen.cpp	2026-05-26 20:49:29.010473374 +0000
+@@ -56,8 +56,9 @@
+ 
+     for (const auto& p : fn.params) {
+         std::string ptr = fresh_temp();
+-        emit(ptr + " = alloca " + llvm_type(p.type) + ", align 4");
+-        emit("store " + llvm_type(p.type) + " %" + p.name + ", " + llvm_type(p.type) + "* " + ptr + ", align 4");
++        int p_align = llvm_align(p.type);
++        emit(ptr + " = alloca " + llvm_type(p.type) + ", align " + std::to_string(p_align));
++        emit("store " + llvm_type(p.type) + " %" + p.name + ", " + llvm_type(p.type) + "* " + ptr + ", align " + std::to_string(p_align));
+         declare_variable(p.name, p.type, ptr);
+     }
+ 
+@@ -93,7 +94,8 @@
+ 
+     if (auto* let = dynamic_cast<const LetStmt*>(&stmt)) {
+         std::string ptr = fresh_temp();
+-        emit(ptr + " = alloca " + llvm_type(let->declared_type) + ", align 4");
++        int let_align = llvm_align(let->declared_type);
++        emit(ptr + " = alloca " + llvm_type(let->declared_type) + ", align " + std::to_string(let_align));
+         declare_variable(let->name, let->declared_type, ptr);
+         IrValue init;
+         if (let->initializer) {
+@@ -103,7 +105,7 @@
+             init = IrValue{let->declared_type, zero_value(let->declared_type)};
+         }
+         emit("store " + llvm_type(let->declared_type) + " " + init.value + ", " +
+-             llvm_type(let->declared_type) + "* " + ptr + ", align 4");
++             llvm_type(let->declared_type) + "* " + ptr + ", align " + std::to_string(let_align));
+         return;
+     }
+ 
+@@ -157,8 +159,8 @@
+         IrValue end = cast_to(gen_expr(*fr->end), TypeKind::Int);
+ 
+         std::string ptr = fresh_temp();
+-        emit(ptr + " = alloca i32, align 4");
+-        emit("store i32 " + start.value + ", i32* " + ptr + ", align 4");
++        emit(ptr + " = alloca i32, align " + std::to_string(llvm_align(TypeKind::Int)));
++        emit("store i32 " + start.value + ", i32* " + ptr + ", align " + std::to_string(llvm_align(TypeKind::Int)));
+         declare_variable(fr->var_name, TypeKind::Int, ptr);
+ 
+         std::string cond_label = fresh_label("for.cond");
+@@ -234,7 +236,7 @@
+         return {TypeKind::Error, "0"};
+     }
+     std::string tmp = fresh_temp();
+-    emit(tmp + " = load " + llvm_type(var->type) + ", " + llvm_type(var->type) + "* " + var->ptr + ", align 4");
++    emit(tmp + " = load " + llvm_type(var->type) + ", " + llvm_type(var->type) + "* " + var->ptr + ", align " + std::to_string(llvm_align(var->type)));
+     return {var->type, tmp};
+ }
+ 
+@@ -353,7 +355,7 @@
+         return {TypeKind::Error, "0"};
+     }
+     IrValue v = cast_to(gen_expr(*expr.value), var->type);
+-    emit("store " + llvm_type(var->type) + " " + v.value + ", " + llvm_type(var->type) + "* " + var->ptr + ", align 4");
++    emit("store " + llvm_type(var->type) + " " + v.value + ", " + llvm_type(var->type) + "* " + var->ptr + ", align " + std::to_string(llvm_align(var->type)));
+     return {var->type, v.value};
+ }
+ 
+@@ -438,6 +440,17 @@
+     return "i32";
+ }
+ 
++int LlvmIrGenerator::llvm_align(TypeKind type) const {
++    switch (type) {
++    case TypeKind::Float: return 8;
++    case TypeKind::Bool: return 1;
++    case TypeKind::Int: return 4;
++    case TypeKind::Void: return 1;
++    case TypeKind::Error: return 4;
++    }
++    return 4;
++}
++
+ std::string LlvmIrGenerator::zero_value(TypeKind type) const {
+     switch (type) {
+     case TypeKind::Float: return "0.000000e+00";

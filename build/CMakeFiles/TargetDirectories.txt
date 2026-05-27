@@ -1,0 +1,3 @@
+/mnt/d/Labs/Kursovik_Kuznetsov/build/CMakeFiles/mini_mips.dir
+/mnt/d/Labs/Kursovik_Kuznetsov/build/CMakeFiles/edit_cache.dir
+/mnt/d/Labs/Kursovik_Kuznetsov/build/CMakeFiles/rebuild_cache.dir
